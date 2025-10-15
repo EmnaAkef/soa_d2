@@ -9,7 +9,9 @@ import com.emna.films.service.FilmService;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -58,4 +60,10 @@ public class FilmRESTController {
 	 public List<Film> findByNomFilmContains(@PathVariable("nom") String nom) { 
 	  return filmService.findByNomFilmContains(nom); 
 	 } 
+	
+	@GetMapping("/auth")
+	Authentication getAuth(Authentication auth)
+	{
+		return auth;
+	}
 }

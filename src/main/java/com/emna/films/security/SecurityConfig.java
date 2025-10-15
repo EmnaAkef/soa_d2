@@ -1,5 +1,6 @@
 package com.emna.films.security;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -22,6 +23,10 @@ import java.util.Arrays;
 @Configuration 
 public class SecurityConfig { 
   
+	
+	@Autowired 
+	KeycloakRoleConverter keycloakRoleConverter;
+	
     @Bean
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
         http.cors(Customizer.withDefaults()) // Active la configuration CORS
@@ -36,6 +41,9 @@ public class SecurityConfig {
                 .loginPage("/login") 
                 .defaultSuccessUrl("/"))
             .httpBasic(Customizer.withDefaults())
+            //.oauth2ResourceServer(rs -> rs.jwt(Customizer.withDefaults()))
+            .oauth2ResourceServer(ors->ors.jwt(jwt-> 
+            jwt.jwtAuthenticationConverter(keycloakRoleConverter)))
             .exceptionHandling((exception)-> exception.accessDeniedPage("/accessDenied"));
         return http.build();
     }
